@@ -134,9 +134,9 @@
     else location.hash = id;
   });
 
-  // Active nav highlighting, scroll progress, hero depth drift, and scroll reveals
+  // Active nav highlighting, hero depth drift, and scroll reveals
   const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
-  const homeSectionIds = ["top", "our-space", "location", "contact"];
+  const homeSectionIds = ["top", "our-space", "menu-preview", "visit-info", "location", "contact"];
   const homeSections = homeSectionIds.map((id) => document.getElementById(id)).filter(Boolean);
   const heroPhoto = document.querySelector(".hero-photo, .about-photo");
   const heroPhotoImg = heroPhoto
@@ -287,14 +287,11 @@
     // Apply all DOM writes
     if (header) {
       header.classList.toggle("is-stuck", scrollY > 20);
-      const scrollable = scrollHeight - viewportHeight;
-      const progress = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
-      header.style.setProperty("--scroll-progress", progress.toFixed(4));
     }
 
-    if (currentSectionId) {
+    if (page === "home" && homeSections.length) {
       navLinks.forEach((link) => {
-        if (link.dataset.nav === currentSectionId) {
+        if (currentSectionId && link.dataset.nav === currentSectionId) {
           link.setAttribute("aria-current", "location");
         } else {
           link.removeAttribute("aria-current");
@@ -356,7 +353,7 @@
     });
   }
 
-  // Our Space photo lightbox
+  // Photo lightbox (shared by Our Space on Home and Past Events on Events)
   const lightbox = document.getElementById("lightbox-dialog");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
@@ -366,7 +363,9 @@
   const lightboxNext = lightbox ? lightbox.querySelector("[data-lightbox-next]") : null;
 
   const getVisibleTriggers = () =>
-    Array.from(document.querySelectorAll(".space-shot:not(.is-hidden) [data-lightbox-src]"));
+    Array.from(document.querySelectorAll("[data-lightbox-src]")).filter(
+      (element) => !element.closest(".is-hidden, [hidden]")
+    );
 
   let currentLightboxIndex = 0;
   let lightboxTrigger = null;
@@ -384,20 +383,20 @@
   };
 
   if (lightbox && lightboxClose) {
-    document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const triggers = getVisibleTriggers();
-        const index = triggers.indexOf(trigger);
-        if (index === -1) return;
-        lightboxTrigger = trigger;
-        renderLightbox(index);
-        if (typeof lightbox.showModal === "function") {
-          if (!lightbox.open) lightbox.showModal();
-        } else {
-          lightbox.setAttribute("open", "");
-        }
-        lightboxClose.focus();
-      });
+    document.addEventListener("click", (event) => {
+      const trigger = event.target && event.target.closest ? event.target.closest("[data-lightbox-src]") : null;
+      if (!trigger) return;
+      const triggers = getVisibleTriggers();
+      const index = triggers.indexOf(trigger);
+      if (index === -1) return;
+      lightboxTrigger = trigger;
+      renderLightbox(index);
+      if (typeof lightbox.showModal === "function") {
+        if (!lightbox.open) lightbox.showModal();
+      } else {
+        lightbox.setAttribute("open", "");
+      }
+      lightboxClose.focus();
     });
 
     lightboxClose.addEventListener("click", () => lightbox.close());
@@ -422,6 +421,293 @@
     document.addEventListener("naka:langchange", () => {
       if (lightbox.open) renderLightbox(currentLightboxIndex);
     });
+  }
+
+  // Events page: Single data source with automatic Upcoming / Past split
+  const upcomingContainer = document.querySelector("[data-events-upcoming]");
+  const upcomingEmpty = document.querySelector("[data-events-empty]");
+  const pastContainer = document.querySelector("[data-events-past]");
+  const pastEmpty = document.querySelector("[data-events-past-empty]");
+
+  if (upcomingContainer && pastContainer) {
+    // TODO: Replace sample events, dates, concept posters, and dummy WhatsApp number before launch.
+    // Events whose date is earlier than today move automatically to Past Events.
+    const EVENT_WA_NUMBER = "6281200000002";
+    const NAKA_EVENTS = [
+      {
+        id: "courtyard-acoustic",
+        date: "2027-02-14",
+        startTime: "18:30",
+        endTime: "21:30",
+        categoryKey: "events.category.music",
+        titleKey: "events.item.courtyardAcoustic.title",
+        descKey: "events.item.courtyardAcoustic.desc",
+        altKey: "events.item.courtyardAcoustic.alt",
+        image: "assets/images/space-terracotta-courtyard.jpg",
+        width: 1376,
+        height: 768
+      },
+      {
+        id: "pour-over-session",
+        date: "2027-01-24",
+        startTime: "10:00",
+        endTime: "12:00",
+        categoryKey: "events.category.coffee",
+        titleKey: "events.item.pourOverSession.title",
+        descKey: "events.item.pourOverSession.desc",
+        altKey: "events.item.pourOverSession.alt",
+        image: "assets/images/space-coffee-bar.jpg",
+        width: 1264,
+        height: 848
+      },
+      {
+        id: "community-meetup",
+        date: "2026-09-19",
+        startTime: "15:00",
+        endTime: "18:00",
+        categoryKey: "events.category.community",
+        titleKey: "events.item.communityMeetup.title",
+        descKey: "events.item.communityMeetup.desc",
+        altKey: "events.item.communityMeetup.alt",
+        image: "assets/images/space-communal-table.jpg",
+        width: 1200,
+        height: 896
+      }
+    ];
+
+    const parseLocalEventDate = (isoDate) => {
+      const [year, month, day] = isoDate.split("-").map(Number);
+      return new Date(year, month - 1, day, 12, 0, 0, 0);
+    };
+
+    const isPastEvent = (isoDate, now) => {
+      const [year, month, day] = isoDate.split("-").map(Number);
+      const endOfDay = new Date(year, month - 1, day, 23, 59, 59, 999);
+      return endOfDay.getTime() < now.getTime();
+    };
+
+    const getText = (key, fallback = "") => {
+      const i18n = window.NAKA_I18N;
+      if (i18n && typeof i18n.t === "function") {
+        const translated = i18n.t(key);
+        if (translated && translated !== key) return translated;
+      }
+      return fallback;
+    };
+
+    const getActiveLang = () => {
+      const i18n = window.NAKA_I18N;
+      if (i18n && typeof i18n.getLang === "function") return i18n.getLang();
+      return document.documentElement.lang === "id" ? "id" : "en";
+    };
+
+    const formatEventDate = (isoDate, lang) => {
+      const locale = lang === "id" ? "id-ID" : "en-GB";
+      const dateObj = parseLocalEventDate(isoDate);
+      return new Intl.DateTimeFormat(locale, {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(dateObj);
+    };
+
+    const formatTemplate = (template, vars) =>
+      template.replace(/\{(\w+)\}/g, (_, token) => (vars[token] !== undefined ? vars[token] : ""));
+
+    const buildUpcomingCard = (item, lang) => {
+      const title = getText(item.titleKey, item.id);
+      const category = getText(item.categoryKey, "Event");
+      const desc = getText(item.descKey, "");
+      const alt = getText(item.altKey, title);
+      const formattedDate = formatEventDate(item.date, lang);
+      const timeRange = `${item.startTime} - ${item.endTime}`;
+      const sampleBadge = getText("events.upcoming.sampleBadge", "Sample schedule");
+      const ctaLabel = getText("events.upcoming.chatCta", "Chat on WhatsApp");
+      const waMessage = formatTemplate(
+        getText(
+          "events.upcoming.waMessage",
+          "Hello NAKA Coffee and Space, I would like to ask about the event: {title} ({date}, {time})."
+        ),
+        { title, date: formattedDate, time: timeRange }
+      );
+      const waAria = formatTemplate(
+        getText(
+          "events.upcoming.chatAria",
+          "Chat on WhatsApp about {title} at +62 812 0000 0002 (dummy number)"
+        ),
+        { title }
+      );
+
+      const card = document.createElement("article");
+      card.className = "event-card";
+
+      const media = document.createElement("div");
+      media.className = "event-card__media";
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.width = item.width;
+      img.height = item.height;
+      img.decoding = "async";
+      img.alt = alt;
+      media.appendChild(img);
+
+      const bodyEl = document.createElement("div");
+      bodyEl.className = "event-card__body";
+
+      const meta = document.createElement("div");
+      meta.className = "event-card__meta";
+
+      const catEl = document.createElement("span");
+      catEl.className = "event-card__category";
+      catEl.textContent = category;
+
+      const sampleEl = document.createElement("span");
+      sampleEl.className = "event-card__sample-tag";
+      sampleEl.textContent = sampleBadge;
+
+      meta.append(catEl, sampleEl);
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "event-card__title";
+      titleEl.textContent = title;
+
+      const scheduleEl = document.createElement("p");
+      scheduleEl.className = "event-card__schedule tabular-nums";
+      const timeEl = document.createElement("time");
+      timeEl.dateTime = item.date;
+      timeEl.textContent = formattedDate;
+      const sep = document.createElement("span");
+      sep.setAttribute("aria-hidden", "true");
+      sep.textContent = "·";
+      const hoursEl = document.createElement("span");
+      hoursEl.textContent = timeRange;
+      scheduleEl.append(timeEl, sep, hoursEl);
+
+      const descEl = document.createElement("p");
+      descEl.className = "event-card__desc";
+      descEl.textContent = desc;
+
+      const actions = document.createElement("div");
+      actions.className = "event-card__actions";
+
+      const waLink = document.createElement("a");
+      waLink.className = "button button--primary";
+      waLink.href = `https://wa.me/${EVENT_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      waLink.setAttribute("aria-label", waAria);
+      waLink.textContent = ctaLabel;
+      actions.appendChild(waLink);
+
+      bodyEl.append(meta, titleEl, scheduleEl, descEl, actions);
+      card.append(media, bodyEl);
+      return card;
+    };
+
+    const buildPastCard = (item, lang) => {
+      const title = getText(item.titleKey, item.id);
+      const category = getText(item.categoryKey, "Event");
+      const alt = getText(item.altKey, title);
+      const formattedDate = formatEventDate(item.date, lang);
+      const inspectAria = formatTemplate(
+        getText("events.past.inspectAria", "Inspect {title} photo"),
+        { title }
+      );
+
+      const figure = document.createElement("figure");
+      figure.className = "space-shot past-event-shot";
+
+      const trigger = document.createElement("button");
+      trigger.className = "space-shot__trigger";
+      trigger.type = "button";
+      trigger.dataset.lightboxSrc = item.image;
+      trigger.dataset.lightboxTitle = title;
+      trigger.dataset.lightboxZone = `${category} · ${formattedDate}`;
+      trigger.dataset.lightboxAlt = alt;
+      trigger.setAttribute("aria-label", inspectAria);
+
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.width = item.width;
+      img.height = item.height;
+      img.decoding = "sync";
+      img.alt = alt;
+
+      const mat = document.createElement("span");
+      mat.className = "space-shot__mat";
+      mat.setAttribute("aria-hidden", "true");
+
+      trigger.append(img, mat);
+
+      const caption = document.createElement("figcaption");
+      caption.className = "past-event-shot__caption";
+
+      const topRow = document.createElement("div");
+      topRow.className = "past-event-shot__top";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "space-shot__name";
+      nameEl.textContent = title;
+
+      const catEl = document.createElement("span");
+      catEl.className = "space-shot__zone";
+      catEl.textContent = category;
+
+      topRow.append(nameEl, catEl);
+
+      const dateEl = document.createElement("time");
+      dateEl.className = "past-event-shot__date tabular-nums";
+      dateEl.dateTime = item.date;
+      dateEl.textContent = formattedDate;
+
+      caption.append(topRow, dateEl);
+      figure.append(trigger, caption);
+      return figure;
+    };
+
+    const renderEvents = () => {
+      const lang = getActiveLang();
+      const now = new Date();
+
+      const upcoming = NAKA_EVENTS.filter((item) => !isPastEvent(item.date, now)).sort(
+        (a, b) => parseLocalEventDate(a.date) - parseLocalEventDate(b.date)
+      );
+      const past = NAKA_EVENTS.filter((item) => isPastEvent(item.date, now)).sort(
+        (a, b) => parseLocalEventDate(b.date) - parseLocalEventDate(a.date)
+      );
+
+      upcomingContainer.replaceChildren();
+      if (upcoming.length) {
+        upcomingContainer.hidden = false;
+        if (upcomingEmpty) upcomingEmpty.hidden = true;
+        upcoming.forEach((item) => {
+          upcomingContainer.appendChild(buildUpcomingCard(item, lang));
+        });
+      } else {
+        upcomingContainer.hidden = true;
+        if (upcomingEmpty) upcomingEmpty.hidden = false;
+      }
+
+      pastContainer.replaceChildren();
+      if (past.length) {
+        pastContainer.hidden = false;
+        if (pastEmpty) pastEmpty.hidden = true;
+        past.forEach((item) => {
+          pastContainer.appendChild(buildPastCard(item, lang));
+        });
+      } else {
+        pastContainer.hidden = true;
+        if (pastEmpty) pastEmpty.hidden = false;
+      }
+
+      if (lightbox && lightbox.open) {
+        renderLightbox(currentLightboxIndex);
+      }
+    };
+
+    renderEvents();
+    document.addEventListener("naka:langchange", renderEvents);
   }
 
   // Menu page Part 1: Split Studio Showcase tabs

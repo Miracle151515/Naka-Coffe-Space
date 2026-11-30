@@ -14,6 +14,9 @@
       "meta.about.title": "About · NAKA Coffee and Space",
       "meta.about.description":
         "About NAKA Coffee and Space, an Indonesian coffee shop built around terracotta, black steel, concrete, and open-air greenery.",
+      "meta.events.title": "Events · NAKA Coffee and Space",
+      "meta.events.description":
+        "Upcoming events, past gatherings, and private space inquiries at NAKA Coffee and Space in Ciracas, East Jakarta.",
 
       // Shared chrome, navigation, and language switcher
       "common.skipToContent": "Skip to content",
@@ -26,9 +29,10 @@
       "nav.siteMenuAria": "Site menu",
       "nav.home": "Home",
       "nav.menu": "Menu",
+      "nav.events": "Events",
       "nav.about": "About",
       "nav.ourSpace": "Our Space",
-      "nav.location": "Location",
+      "nav.location": "Visit Us",
       "nav.contact": "Contact",
       "nav.menuToggle": "Menu",
       "nav.closeMenuAria": "Close menu",
@@ -46,7 +50,6 @@
       "footer.followUs": "Follow Us",
       "footer.instagramAria": "Instagram, official link pending",
       "footer.tiktokAria": "TikTok, official link pending",
-      "footer.explore": "Explore",
       "footer.contact": "Contact",
       "footer.customerService": "Customer Service",
       "footer.customerServiceHref":
@@ -213,6 +216,76 @@
         "Whether you stop by the concrete espresso bar or settle under the courtyard pergola, every zone keeps sightlines open toward daylight and greenery.",
       "about.courtyard.ctaSpace": "See All Space Views",
       "about.courtyard.ctaHome": "Back to Home",
+
+      // Events page
+      "events.hero.title": "Events at NAKA",
+      "events.hero.lead":
+        "Coffee sessions, courtyard evenings, and community gatherings at our Ciracas space.",
+      "events.hero.sampleNote":
+        "Sample schedule and concept visuals for prototype preview. Official event dates await confirmation from NAKA.",
+      "events.upcoming.title": "Upcoming Events",
+      "events.upcoming.subtitle":
+        "Ordered from the nearest date. Reach out on WhatsApp to ask about details or group seating.",
+      "events.upcoming.empty":
+        "No upcoming events yet. Follow our Instagram for updates.",
+      "events.upcoming.followInstagram": "Follow Instagram",
+      "events.upcoming.followInstagramAria": "Follow NAKA on Instagram, official link pending",
+      "events.upcoming.chatCta": "Chat on WhatsApp",
+      "events.upcoming.chatAria":
+        "Chat on WhatsApp about {title} at +62 812 0000 0002 (dummy number)",
+      "events.upcoming.waMessage":
+        "Hello NAKA Coffee and Space, I would like to ask about the event: {title} ({date}, {time}).",
+      "events.upcoming.sampleBadge": "Sample schedule",
+      "events.sampleDisclaimer":
+        "Sample entries and concept visuals shown for layout preview. Official schedules and posters will replace these once confirmed by NAKA.",
+      "events.past.title": "Past Events",
+      "events.past.subtitle":
+        "Moments from previous gatherings. Past dates move here automatically.",
+      "events.past.empty": "No past events archived yet.",
+      "events.past.note":
+        "Sample archive entry using concept space visuals. Official event photography pending.",
+      "events.past.inspectAria": "Inspect {title} photo",
+      "events.lightbox.note":
+        "Concept visual for sample event archive pending official NAKA photography.",
+      "events.category.music": "Courtyard Session",
+      "events.category.coffee": "Coffee Session",
+      "events.category.community": "Community",
+      "events.item.courtyardAcoustic.title": "Courtyard Acoustic Evening (Sample)",
+      "events.item.courtyardAcoustic.desc":
+        "Relaxed evening gathering in the open-air terracotta courtyard with coffee and snacks from the bar.",
+      "events.item.courtyardAcoustic.alt":
+        "Concept view of NAKA's open-air terracotta courtyard with black steel pergola and tropical trees.",
+      "events.item.pourOverSession.title": "Morning Pour-Over Tasting (Sample)",
+      "events.item.pourOverSession.desc":
+        "Casual tasting at the concrete coffee bar exploring NAKA's rotating Indonesian single-origin filter brews.",
+      "events.item.pourOverSession.alt":
+        "Concept view of the poured concrete coffee bar counter, matte black steel shelving, and terracotta wall.",
+      "events.item.communityMeetup.title": "Weekend Community Meetup (Sample)",
+      "events.item.communityMeetup.desc":
+        "Shared table session under the communal pavilion for neighborhood groups and hobby clubs.",
+      "events.item.communityMeetup.alt":
+        "Concept view of a long timber communal table under a black steel truss roof surrounded by greenery.",
+      "events.host.title": "Host Your Event",
+      "events.host.text":
+        "Planning a birthday gathering, team meeting, or community meetup in East Jakarta? Ask our team about reserving indoor AC seating or the open-air terracotta courtyard along with coffee and kitchen packages.",
+      "events.host.cta": "Inquire via WhatsApp",
+      "events.host.waHref":
+        "https://wa.me/6281200000002?text=Hello%20NAKA%20Coffee%20and%20Space%2C%20I%20would%20like%20to%20inquire%20about%20hosting%20a%20private%20or%20community%20event.",
+      "events.host.waAria":
+        "Inquire about hosting an event on WhatsApp at +62 812 0000 0002 (dummy number)",
+      "events.host.locationLink": "See Location & Map",
+      "events.host.note":
+        "Inquiries go directly to NAKA Bulk & Event Order on WhatsApp (+62 812 0000 0002, dummy prototype number). No online booking or payment on this site.",
+      "events.host.formatsAria": "Event formats",
+      "events.host.format.birthday.title": "Birthdays & Celebrations",
+      "events.host.format.birthday.desc":
+        "Intimate tables or courtyard corners for family and friends, paired with sharing platters and signature drinks.",
+      "events.host.format.meeting.title": "Team Meetings & Workshops",
+      "events.host.format.meeting.desc":
+        "Air-conditioned indoor seating with complimentary Wi-Fi, power outlets, and bulk coffee or meal orders.",
+      "events.host.format.community.title": "Community Gatherings",
+      "events.host.format.community.desc":
+        "Open-air communal seating suited for hobby clubs, casual talks, and neighborhood meetups.",
 
       // Menu page: Rail & shared tags
       "menu.rail.navAria": "Menu navigation",
@@ -454,6 +527,9 @@
       "meta.about.title": "Tentang · NAKA Coffee and Space",
       "meta.about.description":
         "Tentang NAKA Coffee and Space, kedai kopi Indonesia yang dibangun dari terakota, baja hitam, beton, dan ruang terbuka hijau.",
+      "meta.events.title": "Acara · NAKA Coffee and Space",
+      "meta.events.description":
+        "Jadwal acara mendatang, arsip acara sebelumnya, dan informasi sewa ruang di NAKA Coffee and Space, Ciracas, Jakarta Timur.",
 
       // Shared chrome, navigation, and language switcher
       "common.skipToContent": "Langsung ke konten",
@@ -467,9 +543,10 @@
       "nav.siteMenuAria": "Menu situs",
       "nav.home": "Beranda",
       "nav.menu": "Menu",
+      "nav.events": "Acara",
       "nav.about": "Tentang",
       "nav.ourSpace": "Ruang Kami",
-      "nav.location": "Lokasi",
+      "nav.location": "Kunjungi Kami",
       "nav.contact": "Kontak",
       "nav.menuToggle": "Menu",
       "nav.closeMenuAria": "Tutup menu",
@@ -487,7 +564,6 @@
       "footer.followUs": "Ikuti Kami",
       "footer.instagramAria": "Instagram, tautan resmi menyusul",
       "footer.tiktokAria": "TikTok, tautan resmi menyusul",
-      "footer.explore": "Jelajahi",
       "footer.contact": "Kontak",
       "footer.customerService": "Layanan Pelanggan",
       "footer.customerServiceHref":
@@ -655,6 +731,76 @@
         "Baik saat mampir sebentar di bar espresso beton maupun duduk lama di bawah pergola halaman, setiap sudut tetap terbuka ke arah cahaya alami dan pepohonan.",
       "about.courtyard.ctaSpace": "Lihat Semua Sudut Ruang",
       "about.courtyard.ctaHome": "Kembali ke Beranda",
+
+      // Events page
+      "events.hero.title": "Acara di NAKA",
+      "events.hero.lead":
+        "Sesi kopi, malam santai di halaman, dan pertemuan komunitas di ruang kami di Ciracas.",
+      "events.hero.sampleNote":
+        "Contoh jadwal dan visual konsep untuk pratinjau purwarupa. Tanggal acara resmi menunggu konfirmasi dari NAKA.",
+      "events.upcoming.title": "Acara Mendatang",
+      "events.upcoming.subtitle":
+        "Diurutkan dari tanggal terdekat. Hubungi WhatsApp kami untuk detail acara atau area duduk rombongan.",
+      "events.upcoming.empty":
+        "Belum ada acara mendatang. Ikuti Instagram kami untuk pembaruan.",
+      "events.upcoming.followInstagram": "Ikuti Instagram",
+      "events.upcoming.followInstagramAria": "Ikuti NAKA di Instagram, tautan resmi menyusul",
+      "events.upcoming.chatCta": "Chat di WhatsApp",
+      "events.upcoming.chatAria":
+        "Tanya tentang {title} lewat WhatsApp di +62 812 0000 0002 (nomor simulasi)",
+      "events.upcoming.waMessage":
+        "Halo NAKA Coffee and Space, saya ingin bertanya mengenai acara: {title} ({date}, {time}).",
+      "events.upcoming.sampleBadge": "Contoh jadwal",
+      "events.sampleDisclaimer":
+        "Contoh acara dan visual konsep ditampilkan untuk pratinjau tata letak. Jadwal serta poster resmi akan menggantikannya setelah dikonfirmasi NAKA.",
+      "events.past.title": "Acara Sebelumnya",
+      "events.past.subtitle":
+        "Dokumentasi dari pertemuan sebelumnya. Acara yang tanggalnya sudah lewat pindah ke sini secara otomatis.",
+      "events.past.empty": "Belum ada arsip acara sebelumnya.",
+      "events.past.note":
+        "Contoh arsip memakai visual konsep ruang. Foto acara resmi menyusul.",
+      "events.past.inspectAria": "Lihat foto {title}",
+      "events.lightbox.note":
+        "Visual konsep untuk contoh arsip acara, foto resmi NAKA menyusul.",
+      "events.category.music": "Sesi Halaman",
+      "events.category.coffee": "Sesi Kopi",
+      "events.category.community": "Komunitas",
+      "events.item.courtyardAcoustic.title": "Malam Akustik Halaman (Contoh)",
+      "events.item.courtyardAcoustic.desc":
+        "Malam santai di halaman terakota terbuka ditemani seduhan kopi dan camilan dari bar.",
+      "events.item.courtyardAcoustic.alt":
+        "Visual konsep halaman terakota terbuka NAKA dengan pergola baja hitam dan pohon tropis.",
+      "events.item.pourOverSession.title": "Sesi Cicip Pour-Over Pagi (Contoh)",
+      "events.item.pourOverSession.desc":
+        "Sesi cicip santai di bar kopi beton mengenal pilihan seduhan filter single-origin Indonesia di NAKA.",
+      "events.item.pourOverSession.alt":
+        "Visual konsep meja bar kopi beton cor, rak baja hitam doff, dan dinding terakota.",
+      "events.item.communityMeetup.title": "Temu Komunitas Akhir Pekan (Contoh)",
+      "events.item.communityMeetup.desc":
+        "Sesi meja komunal di bawah paviliun untuk komunitas sekitar dan kelompok hobi.",
+      "events.item.communityMeetup.alt":
+        "Visual konsep meja komunal kayu panjang di bawah atap rangka baja hitam yang dikelilingi tanaman hijau.",
+      "events.host.title": "Adakan Acara di NAKA",
+      "events.host.text":
+        "Merencanakan perayaan ulang tahun, rapat tim, atau temu komunitas di Jakarta Timur? Diskusikan kebutuhan ruang dalam ber-AC atau halaman terakota terbuka beserta paket kopi dan dapur bersama tim kami.",
+      "events.host.cta": "Tanya via WhatsApp",
+      "events.host.waHref":
+        "https://wa.me/6281200000002?text=Halo%20NAKA%20Coffee%20and%20Space%2C%20saya%20ingin%20bertanya%20mengenai%20sewa%20ruang%20untuk%20acara%20atau%20komunitas.",
+      "events.host.waAria":
+        "Tanya mengenai penyelenggaraan acara lewat WhatsApp di +62 812 0000 0002 (nomor simulasi)",
+      "events.host.locationLink": "Lihat Lokasi & Peta",
+      "events.host.note":
+        "Pertanyaan langsung terhubung ke WhatsApp Pesanan Besar & Acara NAKA (+62 812 0000 0002, nomor simulasi purwarupa). Tanpa pemesanan atau pembayaran online di situs ini.",
+      "events.host.formatsAria": "Format acara",
+      "events.host.format.birthday.title": "Ulang Tahun & Perayaan",
+      "events.host.format.birthday.desc":
+        "Meja hangat atau sudut halaman untuk keluarga dan teman, dipadukan platter berbagi serta minuman signature.",
+      "events.host.format.meeting.title": "Rapat Tim & Lokakarya",
+      "events.host.format.meeting.desc":
+        "Area duduk dalam ber-AC dengan Wi-Fi gratis, stop kontak, serta pesanan kopi dan makanan dalam jumlah besar.",
+      "events.host.format.community.title": "Pertemuan Komunitas",
+      "events.host.format.community.desc":
+        "Area duduk komunal ruang terbuka yang nyaman untuk klub hobi, diskusi santai, dan temu komunitas.",
 
       // Menu page: Rail & shared tags
       "menu.rail.navAria": "Navigasi menu",
