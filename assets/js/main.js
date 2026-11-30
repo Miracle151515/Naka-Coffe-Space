@@ -136,7 +136,7 @@
 
   // Active nav highlighting, hero depth drift, and scroll reveals
   const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
-  const homeSectionIds = ["top", "our-space", "menu-preview", "visit-info", "location", "contact"];
+  const homeSectionIds = ["top", "our-space", "menu-preview", "location", "contact"];
   const homeSections = homeSectionIds.map((id) => document.getElementById(id)).filter(Boolean);
   const heroPhoto = document.querySelector(".hero-photo, .about-photo");
   const heroPhotoImg = heroPhoto

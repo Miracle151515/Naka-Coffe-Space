@@ -79,7 +79,12 @@
         "NAKA's official TikTok profile URL has not been supplied yet. This button will link directly to TikTok once confirmed.",
 
       // Home: Hero
-      "home.hero.title": "NAKA Coffee and Space",
+      "home.hero.meta": "Ciracas, East Jakarta · Open Daily 09:00 - 23:00",
+      "home.hero.title": "NAKA Coffee & Space",
+      "home.hero.desc":
+        "Warm terracotta walls, exposed concrete, and an open-air tropical courtyard built for morning coffee, focused work sessions, and unhurried evening meals.",
+      "home.hero.ctaMenu": "Explore Menu",
+      "home.hero.ctaDirections": "Get Directions",
       "home.hero.imgAlt":
         "Concept architectural view of NAKA Coffee and Space showing the concrete bar, terracotta wall, black steel framing, and open-air courtyard greenery.",
 
@@ -151,6 +156,8 @@
       "home.visit.mapCta": "See Location & Map",
       "home.visit.waCta": "Ask on WhatsApp",
       "home.visit.facilitiesTitle": "Outlet Facilities",
+      "home.visit.facilitiesSub":
+        "Set up for quick espresso stops, laptop workdays, and relaxed group evenings.",
       "home.visit.facility.seating.title": "Indoor AC & Open-Air Courtyard",
       "home.visit.facility.seating.desc":
         "Air-conditioned coffee bar inside paired with shaded outdoor courtyard tables.",
@@ -167,11 +174,11 @@
       "home.visit.facility.parking.desc":
         "On-site parking available for both motorcycles and cars.",
 
-      // Home: Find Us
-      "home.location.title": "Find Us",
+      // Home: Visit & Location (merged)
+      "home.location.title": "Visit Us",
       "home.location.areaLabel": "Area",
       "home.location.areaValue": "Ciracas, East Jakarta",
-      "home.location.hoursLabel": "Open Hours",
+      "home.location.hoursLabel": "Opening Hours",
       "home.location.hoursValue": "Daily, 09:00 - 23:00",
       "home.location.addressLabel": "Address",
       "home.location.addressValue":
@@ -593,7 +600,12 @@
         "Tautan profil TikTok resmi NAKA belum tersedia. Tombol ini akan langsung mengarah ke TikTok setelah dikonfirmasi.",
 
       // Home: Hero
-      "home.hero.title": "NAKA Coffee and Space",
+      "home.hero.meta": "Ciracas, Jakarta Timur · Buka Setiap Hari 09:00 - 23:00",
+      "home.hero.title": "NAKA Coffee & Space",
+      "home.hero.desc":
+        "Dinding terakota hangat, beton ekspos, dan halaman tropis terbuka untuk kopi pagi, sesi kerja fokus, hingga makan malam santai.",
+      "home.hero.ctaMenu": "Lihat Menu",
+      "home.hero.ctaDirections": "Petunjuk Arah",
       "home.hero.imgAlt":
         "Visual konsep arsitektur NAKA Coffee and Space yang menampilkan bar beton, dinding terakota, rangka baja hitam, dan halaman terbuka hijau.",
 
@@ -665,6 +677,8 @@
       "home.visit.mapCta": "Lihat Lokasi & Peta",
       "home.visit.waCta": "Tanya via WhatsApp",
       "home.visit.facilitiesTitle": "Fasilitas Gerai",
+      "home.visit.facilitiesSub":
+        "Disiapkan untuk mampir ngopi cepat, kerja dengan laptop, hingga kumpul santai di malam hari.",
       "home.visit.facility.seating.title": "Ruang Dalam AC & Halaman Terbuka",
       "home.visit.facility.seating.desc":
         "Bar kopi ber-AC di dalam ruang, dipadukan meja halaman luar yang teduh.",
@@ -681,11 +695,11 @@
       "home.visit.facility.parking.desc":
         "Area parkir tersedia di lokasi untuk sepeda motor dan mobil.",
 
-      // Home: Find Us
-      "home.location.title": "Temukan Kami",
+      // Home: Visit & Location (merged)
+      "home.location.title": "Kunjungi Kami",
       "home.location.areaLabel": "Kawasan",
       "home.location.areaValue": "Ciracas, Jakarta Timur",
-      "home.location.hoursLabel": "Jam Operasional",
+      "home.location.hoursLabel": "Jam Buka",
       "home.location.hoursValue": "Setiap Hari, 09:00 - 23:00",
       "home.location.addressLabel": "Alamat",
       "home.location.addressValue":
